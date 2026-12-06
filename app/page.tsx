@@ -1,19 +1,39 @@
-import { Button } from "@/components/ui/button"
+import { readdir } from "node:fs/promises"
+import path from "node:path"
 
-export default function Page() {
+import { HelixGallery } from "@/components/ui/HelixGallery"
+
+const WORK_IMAGE_EXT = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif"])
+
+async function workImages() {
+  const dir = path.join(process.cwd(), "public", "work")
+  const names = await readdir(dir)
+
+  return names
+    .filter((name) => WORK_IMAGE_EXT.has(path.extname(name).toLowerCase()))
+    .sort((a, b) => a.localeCompare(b))
+    .map((name) => ({
+      src: `/work/${encodeURIComponent(name)}`,
+      alt: path.parse(name).name.replace(/[-_]/g, " "),
+    }))
+}
+
+export default async function Page() {
+  const images = await workImages()
+
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
+    <main className="flex min-h-svh flex-col items-center justify-center gap-8 px-6 py-10">
+      <div className="flex flex-col items-center gap-3">
+        <img
+          src="/Fox_g_design.png"
+          alt=""
+          width={544}
+          height={544}
+          className="size-28"
+        />
+        <h4 className="text-sm font-medium">Fox&apos;s Graphic Design</h4>
       </div>
-    </div>
+      <HelixGallery images={images} className="w-full" />
+    </main>
   )
 }
