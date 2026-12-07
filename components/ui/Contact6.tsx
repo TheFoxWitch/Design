@@ -186,8 +186,8 @@ export function Contact6({
                         strokeWidth={1.75}
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        initial={reduced ? false : { pathLength: 0 }}
-                        animate={{ pathLength: 1 }}
+                        initial={(reduced ? { pathLength: 1 } : { pathLength: 0 }) as never}
+                        animate={{ pathLength: 1 } as never}
                         transition={reduced ? { duration: 0 } : { duration: 0.28, ease: ease.out, delay: 0.12 }}
                       />
                     </svg>

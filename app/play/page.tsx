@@ -18,7 +18,7 @@ async function workImages() {
     .filter((name) => WORK_IMAGE_EXT.has(path.extname(name).toLowerCase()))
     .sort((a, b) => a.localeCompare(b))
     .map((name) => ({
-      src: `/work/${encodeURIComponent(name)}`,
+      src: `/work/${name}`,
       alt: path.parse(name).name.replace(/[-_]/g, " "),
     }))
 }

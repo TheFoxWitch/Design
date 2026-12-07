@@ -554,7 +554,7 @@ function CommandItem({
   command: Command;
   isActive: boolean;
   id: string;
-  activeRef?: React.RefObject<HTMLDivElement | null>;
+  activeRef?: React.RefObject<HTMLDivElement>;
   onActivate: (cmd: Command) => void;
   onHover: () => void;
 }) {

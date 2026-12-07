@@ -1,6 +1,7 @@
-import type { NextConfig } from "next"
-
-const nextConfig: NextConfig = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  // Cursor / embedded previews often hit the app via 127.0.0.1
+  allowedDevOrigins: ["127.0.0.1", "localhost"],
   async headers() {
     return [
       {

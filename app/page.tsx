@@ -13,7 +13,7 @@ async function workImages() {
     .filter((name) => WORK_IMAGE_EXT.has(path.extname(name).toLowerCase()))
     .sort((a, b) => a.localeCompare(b))
     .map((name) => ({
-      src: `/work/${encodeURIComponent(name)}`,
+      src: `/work/${name}`,
       alt: path.parse(name).name.replace(/[-_]/g, " "),
     }))
 }
@@ -22,7 +22,7 @@ export default async function Page() {
   const images = await workImages()
 
   return (
-    <main className="flex min-h-svh flex-col items-center justify-center gap-8 px-6 py-10">
+    <main className="flex min-h-svh flex-col items-center gap-6 px-6 pb-10 pt-8">
       <div className="flex flex-col items-center gap-3">
         <img
           src="/Fox_g_design.png"
@@ -33,7 +33,12 @@ export default async function Page() {
         />
         <h4 className="text-sm font-medium">Fox&apos;s Graphic Design</h4>
       </div>
-      <HelixGallery images={images} className="w-full" />
+      <HelixGallery
+        images={images}
+        className="w-full"
+        height={560}
+        entranceDuration={0.01}
+      />
     </main>
   )
 }

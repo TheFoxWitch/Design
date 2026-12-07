@@ -168,11 +168,17 @@ export function HelixGallery({
       }
     };
 
+    // Start immediately so cards aren't stuck visibility:hidden if IO is late
+    // (embedded previews / first paint). Pause only when fully offscreen.
+    last = 0;
+    raf = requestAnimationFrame(frame);
     const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !raf) {
-        last = 0;
-        raf = requestAnimationFrame(frame);
-      } else if (!entry.isIntersecting) {
+      if (entry.isIntersecting) {
+        if (!raf) {
+          last = 0;
+          raf = requestAnimationFrame(frame);
+        }
+      } else {
         cancelAnimationFrame(raf);
         raf = 0;
       }
@@ -309,6 +315,12 @@ export function HelixGallery({
             const image = images[index];
             const primary = i < count;
             const Tag = image.href ? "a" : "button";
+            // SSR / first-paint layout so the helix isn't an empty black box before RAF.
+            const turn = Math.max(perCard, (2 * Math.atan((cardWidth / 2 + 10) / radius) * 180) / Math.PI);
+            const rise = Math.max(pitch, (cardHeight + 24) / (360 / turn));
+            const u = i - total / 2;
+            const a = u * turn;
+            const y = u * rise;
             return (
               <div
                 key={i}
@@ -316,7 +328,13 @@ export function HelixGallery({
                   cardRefs.current[i] = el;
                 }}
                 className="absolute"
-                style={{ width: cardWidth, height: cardHeight, left: -cardWidth / 2, top: -cardHeight / 2, visibility: "hidden" }}
+                style={{
+                  width: cardWidth,
+                  height: cardHeight,
+                  left: -cardWidth / 2,
+                  top: -cardHeight / 2,
+                  transform: `translateY(${y}px) rotateY(${a}deg) translateZ(${radius}px)`,
+                }}
               >
                 <Tag
                   {...(image.href ? { href: image.href } : { type: "button" as const })}
