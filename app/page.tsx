@@ -1,7 +1,15 @@
 import { readdir } from "node:fs/promises"
 import path from "node:path"
+import dynamic from "next/dynamic"
 
-import { HelixGallery } from "@/components/ui/HelixGallery"
+const HelixGallery = dynamic(
+  () =>
+    import("@/components/ui/HelixGallery").then((mod) => mod.HelixGallery),
+  {
+    ssr: false,
+    loading: () => <div className="h-[560px] w-full" aria-hidden />,
+  },
+)
 
 const WORK_IMAGE_EXT = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif"])
 
@@ -20,6 +28,8 @@ async function workImages() {
 
 export default async function Page() {
   const images = await workImages()
+  // Enough cards for a dense helix without 46 DOM nodes + RAF work.
+  const slots = Math.min(24, Math.max(images.length * 2, images.length))
 
   return (
     <main className="flex min-h-svh flex-col items-center gap-6 px-6 pb-10 pt-8">
@@ -37,6 +47,7 @@ export default async function Page() {
         images={images}
         className="w-full"
         height={560}
+        slots={slots}
         entranceDuration={0.01}
       />
     </main>

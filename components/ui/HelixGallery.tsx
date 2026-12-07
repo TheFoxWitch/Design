@@ -349,7 +349,14 @@ export function HelixGallery({
                   )}
                   style={{ borderRadius: cornerRadius }}
                 >
-                  <img src={image.src} alt="" draggable={false} className="pointer-events-none size-full object-cover" />
+                  <img
+                    src={image.src}
+                    alt=""
+                    draggable={false}
+                    loading={primary ? "eager" : "lazy"}
+                    decoding="async"
+                    className="pointer-events-none size-full object-cover"
+                  />
                   <span
                     ref={(el) => {
                       shadeRefs.current[i] = el;
