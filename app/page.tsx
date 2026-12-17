@@ -1,15 +1,7 @@
 import { readdir } from "node:fs/promises"
 import path from "node:path"
-import dynamic from "next/dynamic"
 
-const HelixGallery = dynamic(
-  () =>
-    import("@/components/ui/HelixGallery").then((mod) => mod.HelixGallery),
-  {
-    ssr: false,
-    loading: () => <div className="h-[560px] w-full" aria-hidden />,
-  },
-)
+import { HomeHelix } from "@/components/home-helix"
 
 const WORK_IMAGE_EXT = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif"])
 
@@ -43,13 +35,7 @@ export default async function Page() {
         />
         <h4 className="text-sm font-medium">Fox&apos;s Graphic Design</h4>
       </div>
-      <HelixGallery
-        images={images}
-        className="w-full"
-        height={560}
-        slots={slots}
-        entranceDuration={0.01}
-      />
+      <HomeHelix images={images} slots={slots} />
     </main>
   )
 }
